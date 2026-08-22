@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg: #FAF7F0;
+  --color-bg-dim: #f0eee7;
+  --color-surface: #ffffff;
+  --color-border: #E5E0D8;
+  --color-border-dark: #1c1c18;
+
+  --color-text: #1c1c18;
+  --color-muted: #6B7280;
+
+  --color-blue: #2F6BFF;
+  --color-blue-dark: #003cac;
+  --color-orange: #FF6B4A;
+  --color-green-accent: #07C160;
+  --color-red-accent: #FF2442;
+
+  --color-sticky-yellow: #F8D66D;
+  --color-sticky-pink: #FFB3C1;
+  --color-sticky-blue: #A7D8FF;
+  --color-sticky-green: #BDECC8;
+  --color-sticky-purple: #B5C4FF;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grid dot background for hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, #E5E0D8 1px, transparent 1px),
+    linear-gradient(to bottom, #E5E0D8 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Neo-retro card (hard pixel border) */
+.neo-card {
+  background-color: #ffffff;
+  border: 2px solid #1c1c18;
+  border-bottom: 6px solid #1c1c18;
+  border-right: 6px solid #1c1c18;
+}
+
+/* Pixel border (soft, with bottom depth) */
+.pixel-border {
+  border: 1px solid #E5E0D8;
+  border-bottom-width: 4px;
+}
+
+/* Soft shadow (2px offset, no blur) */
+.soft-shadow {
+  box-shadow: 2px 2px 0px 0px #E5E0D8;
+}
+
+/* Hard shadow */
+.hard-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+/* Widget fade-in stagger animations */
+.widget-fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInWidget 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInWidget {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+.stagger-7 { animation-delay: 0.7s; }
+
+/* Material Symbols icon helper */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  user-select: none;
+}
